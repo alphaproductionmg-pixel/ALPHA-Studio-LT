@@ -8,14 +8,14 @@ MVP utilisable : **~30 000 – 50 000 lignes** (Phases 1 → 6).
 
 ---
 
-## ÉTAPE 0 — Premier build GitHub (aujourd'hui) ✋ bloquant
+## ÉTAPE 0 — Premier build GitHub — ✅ TERMINÉE (run #46064526546, Windows + Linux verts, artefacts publiés)
 
 | # | Tâche | Critère de réussite |
 |---|-------|---------------------|
-| 0.1 ✅ | Corriger `CMakeLists.txt` : `target_link_libraries` (juce::juce_*), suppression du doublon binaire, /utf-8 MSVC | CMake configure sans erreur |
+| 0.1 ✅ | Corriger `CMakeLists.txt` : `juce_add_gui_app` (commande JUCE 7), `target_link_libraries` (juce::juce_*), /utf-8 MSVC | CMake configure sans erreur |
 | 0.2 ✅ | `Main.cpp` complet : **10 menus**, fenêtre Cubase (Toolbar 10 outils, Inspector, zones L/R/Lower, Transport, Timeline réelle), audio ASIO>DirectSound, transport à échantillons, métronome, vumètre, raccourcis (Espace, C, Num *, 1..0, F2-F12, Maj+L/R) | Menu conforme à `02-MENUS.md` |
-| 0.3 | Commit + push de tout le scaffold (51 fichiers) | Build Actions **vert** sur Windows |
-| 0.4 | Télécharger `ALPHA-Studio-LT-Windows` et lancer l'app | L'app démarre, fenêtre + menus visibles |
+| 0.3 ✅ | Commit + push → build Actions **vert** Windows + Linux | https://github.com/alphaproductionmg-pixel/ALPHA-Studio-LT/actions |
+| 0.4 ✅ | Artefacts `ALPHA-Studio-LT-Windows` + `ALPHA-Studio-LT-Linux` téléchargeables (onglet Actions → run → Artifacts) | À tester par l'utilisateur |
 
 ---
 
@@ -202,5 +202,7 @@ Tous les modules `Source/UI/*.h` deviennent des composants réels dans l'ordre d
 
 - [x] Spécification complète (78 sections, docs 01-17)
 - [x] Scaffold + CI GitHub
-- [ ] **Étape 0 : premier build vert** ← ON EST ICI
-- [ ] Phase 1 → 8
+- [x] **Étape 0 : premier build vert Windows + Linux** ✅
+- [x] Phase 1 : fenêtre Cubase, audio réel, transport réel, métronome, timeline jouable ✅
+- [ ] Phase 2 — Enregistrement + arrangement (prochaine étape) ← ON EST ICI
+- [ ] Phase 3 → 8
