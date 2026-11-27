@@ -352,7 +352,9 @@ public:
 // ============================================================
 // Vumètre (lecture du niveau du moteur)
 // ============================================================
-class LevelMeter : public juce::Component, private juce::Timer
+class LevelMeter : public juce::Component,
+                   public juce::SettableTooltipClient,
+                   private juce::Timer
 {
 public:
     explicit LevelMeter (AlphaAudioEngine& e) : engine (e)
@@ -1706,4 +1708,4 @@ private:
     std::unique_ptr<MainWindow> mainWindow;
 };
 
-JUCE_IMPLEMENT_APPLICATION (AlphaApplication)
+START_JUCE_APPLICATION (AlphaApplication)
