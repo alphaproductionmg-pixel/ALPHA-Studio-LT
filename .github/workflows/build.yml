@@ -24,10 +24,28 @@ jobs:
             juce-7.0.12-${{ runner.os }}
 
       - name: Configure (CMake, sans ASIO SDK en CI)
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+        id: cfg
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release 2>&1 | tee configure.log
+
+      - name: Rapport erreur configure
+        if: failure()
+        shell: bash
+        run: bash Tools/ci_report.sh configure.log
 
       - name: Build Release
-        run: cmake --build build --config Release
+        id: bld
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build build --config Release 2>&1 | tee build.log
+
+      - name: Rapport erreur build
+        if: failure()
+        shell: bash
+        run: bash Tools/ci_report.sh build.log
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -62,10 +80,28 @@ jobs:
             juce-7.0.12-${{ runner.os }}
 
       - name: Configure
-        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+        id: cfg
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 | tee configure.log
+
+      - name: Rapport erreur configure
+        if: failure()
+        shell: bash
+        run: bash Tools/ci_report.sh configure.log
 
       - name: Build
-        run: cmake --build build -j
+        id: bld
+        shell: bash
+        run: |
+          set -o pipefail
+          cmake --build build -j 2>&1 | tee build.log
+
+      - name: Rapport erreur build
+        if: failure()
+        shell: bash
+        run: bash Tools/ci_report.sh build.log
 
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v4
