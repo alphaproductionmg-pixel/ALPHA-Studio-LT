@@ -25,8 +25,8 @@ if(DEFINED ASIO_SDK_PATH AND EXISTS "${ASIO_SDK_PATH}")
     "${ASIO_SDK_PATH}/host/mac")
 endif()
 
-# --- Application DAW ---
-juce_add_application(ALPHA-Studio-LT
+# --- Application DAW (juce_add_gui_app = commande correcte JUCE 6/7) ---
+juce_add_gui_app(ALPHA-Studio-LT
   COMPANY_NAME "ALPHA"
   DESCRIPTION "ALPHA Studio LT — DAW type Cubase sans vidéo"
   VERSION 0.1.0
