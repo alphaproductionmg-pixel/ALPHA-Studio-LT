@@ -1,0 +1,75 @@
+name: Build ALPHA-Studio-LT
+
+on:
+  push:
+    branches: [ main, "arena/*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows (VS2022, DirectSound CI — ASIO local via -DASIO_SDK_PATH)
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache JUCE
+        uses: actions/cache@v4
+        with:
+          path: build/_deps/juce-src
+          key: juce-7.0.12-${{ runner.os }}
+          restore-keys: |
+            juce-7.0.12-${{ runner.os }}
+
+      - name: Configure (CMake, sans ASIO SDK en CI)
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        run: cmake --build build --config Release
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALPHA-Studio-LT-Windows
+          path: build/ALPHA-Studio-LT_artefacts/Release/
+          if-no-files-found: warn
+
+  linux:
+    name: Linux (Phase 4 — compilé dès maintenant pour valider)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake ninja-build pkg-config \
+            libasound2-dev libjack-jackd2-dev \
+            libx11-dev libxext-dev libxrender1 libxinerama-dev libxrandr-dev libxcursor-dev \
+            libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev \
+            libcurl4-openssl-dev
+
+      - name: Cache JUCE
+        uses: actions/cache@v4
+        with:
+          path: build/_deps/juce-src
+          key: juce-7.0.12-${{ runner.os }}
+          restore-keys: |
+            juce-7.0.12-${{ runner.os }}
+
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ALPHA-Studio-LT-Linux
+          path: build/ALPHA-Studio-LT_artefacts/Release/
+          if-no-files-found: warn
