@@ -67,7 +67,7 @@ public:
     {
         auto* buf = info.buffer;
         const int numCh  = buf->getNumChannels();
-        const int n      = info.numFrames;
+        const int n      = info.numSamples;
         const int start  = info.startSample;
 
         for (int ch = 0; ch < numCh; ++ch)
@@ -189,7 +189,7 @@ public:
 
         preferredType = findType (types, "ASIO");
         if (preferredType.isEmpty()) preferredType = findType (types, "DirectSound");
-        if (preferredType.isEmpty() && types.size() > 0) preferredType = types.getFirst();
+        if (preferredType.isEmpty() && types.size() > 0) preferredType = types[0];
 
         if (preferredType.isNotEmpty())
             deviceManager.setCurrentAudioDeviceType (preferredType, true);
@@ -426,8 +426,8 @@ public:
             if (b >= 20.0) engine.setTempo (b);
         };
 
-        clockBar.setFont (juce::Font (juce::Font::getDefaultMonospacedFontName(), 17.0f, juce::Font::plain), juce::dontSendNotification);
-        clockTime.setFont (juce::Font (juce::Font::getDefaultMonospacedFontName(), 12.0f, juce::Font::plain), juce::dontSendNotification);
+        clockBar.setFont (juce::Font (juce::Font::getDefaultMonospacedFontName(), 17.0f, juce::Font::plain));
+        clockTime.setFont (juce::Font (juce::Font::getDefaultMonospacedFontName(), 12.0f, juce::Font::plain));
         clockBar.setJustificationType (juce::Justification::centredLeft);
         clockTime.setJustificationType (juce::Justification::centredLeft);
 
@@ -1063,8 +1063,8 @@ public:
         addAndMakeVisible (cpu);
         info.setJustificationType (juce::Justification::centredLeft);
         cpu.setJustificationType (juce::Justification::centredRight);
-        info.setFont (12.0f, juce::dontSendNotification);
-        cpu.setFont (12.0f, juce::dontSendNotification);
+        info.setFont (12.0f);
+        cpu.setFont (12.0f);
         info.setText ("ALPHA-Studio-LT v0.1.0", juce::dontSendNotification);
         startTimer (500);
     }

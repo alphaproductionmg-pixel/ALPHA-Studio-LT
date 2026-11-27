@@ -6,9 +6,9 @@
 LOG="${1:-log.txt}"
 [ -f "$LOG" ] || { echo "Log introuvable : $LOG"; exit 0; }
 
-# Annotations (limitées : grep -m 10 arrête la recherche après 10 correspondances)
-grep -n -m 10 -A 6 -E "CMake Error|fatal error|error:|error LNK|FAILED" "$LOG" 2>/dev/null \
-  | head -60 \
+# Toutes les erreurs (limitées à 60 lignes d'annotations pour rester lisible)
+grep -n -E "CMake Error|fatal error|error:|error LNK|FAILED" "$LOG" 2>/dev/null \
+  | head -100 \
   | while IFS= read -r line; do
       clean=$(printf '%s' "$line" | tr -d '\r' | cut -c1-480)
       printf '::error::%s\n' "$clean"
